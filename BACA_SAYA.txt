@@ -1,0 +1,88 @@
+KAMPUNG KAKI SERIBU (MOD AKI AKSA) - FP GRAFIKA KOMPUTER
+Rekonstruksi rumah adat suku Arfak, Papua Barat
+
+ISI FOLDER
+  kampung_kaki_seribu.blend   6 rumah + interior + kampung + tekstur + cahaya + kamera (Blender 5.3+)
+  kampung_kaki_seribu.glb     model untuk viewer three.js
+  warga_malam.glb             6 warga di api unggun (dimuat viewer, tampil saat malam)
+  index.html + lib/           viewer interaktif dengan UI transformasi
+  jalankan.bat                buka viewer (perlu Python; server lokal port 8020)
+  textures/                   tekstur PBR rumah + tekstur Papua (tikar pandan, noken,
+                              perisai, papan ukiran, tanah kampung)
+  render/                     render Cycles: kampung siang/sore/malam, interior rumah 1-6,
+                              api unggun malam, pakaian adat Ewer (11)
+  scripts/                    pembuat tekstur, perakit .blend/.glb, warga & pakaian adat
+                              (warga_adat.py), render ulang (render_cycles.py)
+  sumber/                     rumah_kaki_seribu_final.blend (satu rumah, dasar kampung)
+
+KAMPUNG
+  Enam rumah melingkari halaman kampung, semua menghadap ke tengah. Rumah 2-6 adalah
+  linked duplicate dari rumah 1 (mesh sama), interiornya berbeda.
+  Halaman: api unggun di tengah (menyala saat malam) dengan tiga batang kayu tempat duduk;
+  saat malam 6 warga berkumpul di sekelilingnya (penabuh tifa dan perempuan berpakaian
+  adat Ewer, bapak, anak, mama, pemuda). Tungku bakar batu di sisi barat,
+  bangku kayu, jalan tanah dari tiap tangga, jalan masuk kampung.
+  Sekitar: kebun ubi berpagar (belakang rumah 2, 3, 5), pisang, sagu, hutan, bukit.
+
+  Interior:
+    1 Perapian Keluarga      tungku di tengah, rak pengering, tikar pandan, noken
+    2 Ngimsi & Ngimdi        sekat tengah; kiri ruang perempuan (noken, periuk, sempe),
+                             kanan ruang laki-laki (busur, panah, tombak, perisai); 2 tungku
+    3 Tempat Gantung Noken   galah dan 15 noken di dinding, tikar gulung, keranjang
+    4 Lumbung Hasil Kebun    rak ubi dan keladi, tumpukan hasil kebun, sagu, kayu bakar
+    5 Ruang Adat & Tifa      lima tifa melingkari tungku, pakaian adat Ewer pria & wanita
+                             (2 manekin, sudut depan), papan ukiran, perisai, tombak
+    6 Para-para & Dapur Sagu para-para di atas tungku, periuk, sempe, bambu air, sagu
+
+BLENDER
+  - Scene (kanan atas): Eksterior_Siang, Eksterior_Sore, Eksterior_Malam, Interior_Api.
+  - Koleksi "Rumah 1 ..." sampai "Rumah 6 ..." berisi bagian rumah + interiornya.
+    Karena linked duplicate, mengedit mesh rumah 1 ikut mengubah rumah 2-6.
+  - Kamera: Kam_Kampung (seluruh kampung), Kam_Unggun (api unggun), Kam_Dalam_1 ...
+    Kam_Dalam_6 (interior), Kam_Ewer (pakaian adat rumah 5), Kam_Atas (dari atas).
+    Klik kamera, lalu Ctrl + Numpad 0.
+  - Warga: koleksi Warga_Api_Unggun_Malam, hanya di scene Eksterior_Malam dan Interior_Api.
+    Manekin pakaian adat: Pakaian_Ewer_Pria_5 dan Pakaian_Ewer_Wanita_5 (koleksi Rumah 5).
+  - Api unggun: kayu & batu ada di semua scene; nyala, bara, dan Cahaya_Unggun (berkedip
+    frame 1-120) ada di koleksi Api_Unggun_Malam, hanya di scene Eksterior_Malam dan
+    Interior_Api.
+  - F12 render Cycles. Api perapian berkedip di frame 1-120 (Spasi untuk play).
+  - Rumah 4 (lumbung) tidak punya tungku; ruangnya diterangi lampu Pelita_4
+    (scene Interior_Api dan Eksterior_Malam).
+
+VIEWER (jalankan.bat)
+  Panel kiri   : pilih rumah 1-6, "Lihat dalam", 8 komponen arsitektur
+                 (klik untuk menyorot bagian rumah + keterangannya).
+  Kanan atas   : tampak 3/4, Depan, Samping, Belakang, Dalam (rumah aktif), Kampung.
+  Kiri bawah   : Cahaya & skala - jam siang/malam, rotasi, skala, angkat rumah aktif.
+  Bawah        : Siang/Sore/Malam, Buka pintu, Buka atap, Tur kamera, Jalan, + / -,
+                 Reset, Eksposur.
+  Mouse        : geser = putar kamera, gulir = zoom, klik bagian rumah, api unggun,
+                 bakar batu, pakaian adat, atau warga = keterangan.
+  Api unggun   : menyala otomatis setelah senja (tombol Malam, tombol 3, atau geser jam);
+                 warga ikut muncul dan di mode Jalan tidak bisa ditembus.
+  Mode Jalan   : tombol Jalan atau J. WASD jalan, mouse menoleh, Shift lari,
+                 Spasi lompat, E buka/tutup pintu, Esc keluar.
+  Keyboard     : 1/2/3 siang/sore/malam, T siklus hari.
+
+MEMBANGUN ULANG (opsional, dari folder ini)
+  blender --background --python scripts/buat_tekstur.py
+  blender --background --python scripts/buat_tekstur_papua.py
+  blender --background --python scripts/gabung_kampung.py
+  blender --background --python scripts/render_cycles.py      (render ulang folder render/)
+  gabung_kampung.py membaca sumber/rumah_kaki_seribu_final.blend (memakai warga_adat.py)
+  dan menulis ulang kampung_kaki_seribu.blend + .glb + warga_malam.glb.
+  Jangan dijalankan setelah mengedit .blend manual.
+
+SUMBER
+  Bagian rumah   : folder fp_v1 (atap, dinding, lantai, kaki, tangga, pagar)
+  Kisi dinding, lingkungan kampung, interior, kamera, viewer :
+                   Reza Afzaal Faizullah Taqy (5025241051)
+  Pencahayaan    : lighting_dinding.py, Muhammad Hilbran Akmal Abrar (5025241052)
+                   (Siang, Malam, Interior_Api, lampu pintu, api berkedip; di sini
+                    diterapkan ke enam rumah, ditambah preset Sore)
+  Budaya         : pembagian ruang ngimsi (perempuan) dan ngimdi (laki-laki), perapian
+                   di dalam rumah, noken, tifa; tekstur dan isi interior dibuat
+                   prosedural, bukan hasil pemindaian benda asli.
+  Pakaian adat   : Ewer (Papua Barat), mengacu foto referensi dari kelompok; model
+                   manekin dan warga dibuat prosedural (scripts/warga_adat.py).
